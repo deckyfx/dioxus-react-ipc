@@ -1,0 +1,3 @@
+Hello from embedded Rust asset!
+This is a sample text file loaded dynamically via IPC bridge.
+You can load any embedded asset this way.

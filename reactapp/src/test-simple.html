@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple React Test</title>
+</head>
+<body>
+    <h1>Before React Root</h1>
+    <div id="react-root"></div>
+    <h1>After React Root</h1>
+
+    <script>
+        console.log("=== DEBUGGING ===");
+        console.log("1. Document ready:", document.readyState);
+        console.log("2. React root exists:", !!document.getElementById('react-root'));
+        console.log("3. window.dioxusBridge:", window.dioxusBridge);
+        console.log("4. window.IPCBridge:", window.IPCBridge);
+
+        // Mock dioxusBridge for testing
+        window.dioxusBridge = {
+            call: function(operation, number, assetName) {
+                console.log("Mock call:", operation, number, assetName);
+                return Promise.resolve("mock result");
+            }
+        };
+
+        window.rustEmit = function(channel, data) {
+            console.log("Mock rustEmit:", channel, data);
+        };
+
+        console.log("5. After mock setup - dioxusBridge:", window.dioxusBridge);
+    </script>
+
+    <script src="dist/bundle.js"></script>
+
+    <script>
+        setTimeout(() => {
+            console.log("=== AFTER 1 SECOND ===");
+            console.log("React root innerHTML:", document.getElementById('react-root').innerHTML.substring(0, 200));
+        }, 1000);
+    </script>
+</body>
+</html>
